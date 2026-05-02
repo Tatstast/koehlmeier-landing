@@ -196,31 +196,106 @@
       content: '✓'; position: absolute; left: 0;
       color: var(--gold); font-weight: 800;
     }
-    .hero-conversion {
-      margin: 36px auto 0;
+    /* ── CONVERSION BLOCK (form + stats, centered in left column) ── */
+    .conversion-block {
       width: min(420px, 100%);
+      margin: 40px auto 0;
       display: block;
     }
-    .hero-stats {
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid rgba(0,0,0,0.12);
+    .cb-form {
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      text-align: center;
-      justify-items: center;
+      background: #fff;
+      border: 1px solid rgba(255,95,0,0.35);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .hero-stat { }
-    .hero-stat-num {
+    .cb-form-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .cb-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cb-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      background: #fafafa;
+      border: 1px solid rgba(26,25,23,0.12);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cb-input:focus { border-color: var(--gold); background: #fff; }
+    .cb-input::placeholder { color: rgba(26,25,23,0.4); }
+    .cb-input-full { width: 100%; }
+    .cb-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 4px;
+    }
+    .cb-submit:hover { background: #ff7a26; transform: translateY(-1px); }
+    .cb-disclaimer {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .cb-stats {
+      width: 100%;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cb-stat {
+      flex: 1;
+      text-align: center;
+    }
+    .cb-stat-num {
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 42px; font-weight: 800; color: var(--text);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text);
       line-height: 1;
     }
-    .hero-stat-num span { color: var(--gold); }
-    .hero-stat-label {
-      font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--text-dim); margin-top: 6px;
+    .cb-stat-num span { color: var(--gold); }
+    .cb-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+    .cb-stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(0,0,0,0.12);
+      flex-shrink: 0;
     }
     .hero-image-wrap {
       align-self: start;
@@ -675,35 +750,33 @@
           <div class="hero-rating-text"><strong>Industrial steel fabrication since 1997</strong> &middot; 1,000+ completed projects &middot; 12+ countries</div>
         </div>
       </div>
-      <div class="hero-conversion">
-        <div class="hero-form">
-          <span class="hero-form-label">Get Free Project Assessment</span>
-          <div class="hero-form-fields">
-            <div class="hero-form-row2">
-              <input class="form-input" id="hf-name" type="text" placeholder="Your name" />
-              <input class="form-input" id="hf-company" type="text" placeholder="Company" />
-            </div>
-            <div class="hero-form-row2">
-              <input class="form-input" id="hf-email" type="email" placeholder="Work email" />
-              <input class="form-input" id="hf-phone" type="tel" placeholder="Phone number" />
-            </div>
-            <input class="form-input" id="hf-location" type="text" placeholder="Project location (state / city)" />
-            <button class="btn-primary" style="width:100%;padding:14px;font-size:14px;" onclick="heroFormSubmit(event)">Get Free Assessment &rarr;</button>
+      <div class="conversion-block">
+        <form class="cb-form" onsubmit="heroFormSubmit(event)">
+          <div class="cb-form-label">Get Free Project Assessment</div>
+          <div class="cb-form-grid">
+            <input class="cb-input" id="hf-name" type="text" placeholder="Your name" />
+            <input class="cb-input" id="hf-company" type="text" placeholder="Company" />
+            <input class="cb-input" id="hf-email" type="email" placeholder="Work email" />
+            <input class="cb-input" id="hf-phone" type="tel" placeholder="Phone number" />
           </div>
-          <p class="hero-form-disclaimer">Describe your project — receive feasibility, timeline &amp; budget range within 1 business day. No commitment.</p>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <div class="hero-stat-num" id="stat1">27<span>+</span></div>
-            <div class="hero-stat-label">Years of Operation</div>
+          <input class="cb-input cb-input-full" id="hf-location" type="text" placeholder="Project location (state / city)" />
+          <button type="submit" class="cb-submit">Get Free Assessment &rarr;</button>
+          <p class="cb-disclaimer">Receive feasibility, timeline &amp; budget range within 1 business day. No commitment.</p>
+        </form>
+        <div class="cb-stats">
+          <div class="cb-stat">
+            <div class="cb-stat-num">27<span>+</span></div>
+            <div class="cb-stat-label">Years</div>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num" id="stat2">1,000<span>+</span></div>
-            <div class="hero-stat-label">Projects Delivered</div>
+          <div class="cb-stat-divider"></div>
+          <div class="cb-stat">
+            <div class="cb-stat-num">1,000<span>+</span></div>
+            <div class="cb-stat-label">Projects</div>
           </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num" id="stat3">12<span>+</span></div>
-            <div class="hero-stat-label">Countries Served</div>
+          <div class="cb-stat-divider"></div>
+          <div class="cb-stat">
+            <div class="cb-stat-num">12<span>+</span></div>
+            <div class="cb-stat-label">Countries</div>
           </div>
         </div>
       </div>
@@ -1255,8 +1328,8 @@
     const name = document.getElementById('hf-name').value;
     const email = document.getElementById('hf-email').value;
     if (!email) return;
-    const form = e.target.closest('.hero-form');
-    form.innerHTML = '<div style="padding:12px 0;"><p style="color:var(--gold);font-size:22px;font-weight:800;margin-bottom:8px;">✓ Request Received</p><p style="color:var(--text-dim);font-size:15px;">Thank you' + (name ? ', ' + name : '') + '. We\'ll be in touch within 24 hours.</p></div>';
+    const form = e.target.closest('.cb-form');
+    form.innerHTML = '<div style="padding:24px 0;text-align:center;"><p style="color:var(--gold);font-size:22px;font-weight:800;margin-bottom:8px;">✓ Request Received</p><p style="color:var(--text-dim);font-size:15px;">Thank you' + (name ? ', ' + name : '') + '. We\'ll be in touch within 24 hours.</p></div>';
   }
 
   // Float popup
