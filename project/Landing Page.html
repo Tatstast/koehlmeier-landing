@@ -151,8 +151,8 @@
       display: grid;
       grid-template-columns: minmax(460px, 560px) minmax(480px, 620px);
       column-gap: clamp(60px, 7vw, 100px);
-      align-items: start;
-      padding: 60px 48px 80px;
+      align-items: center;
+      padding: 60px 48px 60px;
       max-width: 1280px;
       margin: 0 auto;
     }
@@ -196,10 +196,15 @@
       content: '✓'; position: absolute; left: 0;
       color: var(--gold); font-weight: 800;
     }
-    /* ── CONVERSION BLOCK (form + stats, centered in left column) ── */
+    /* ── CONVERSION BLOCK (form + stats, centered on full viewport) ── */
+    .conversion-block-wrap {
+      width: 100%;
+      padding: 0 48px 80px;
+      display: flex;
+      justify-content: center;
+    }
     .conversion-block {
-      width: min(420px, 100%);
-      margin: 40px auto 0;
+      width: min(440px, 100%);
       display: block;
     }
     .cb-form {
@@ -298,10 +303,8 @@
       flex-shrink: 0;
     }
     .hero-image-wrap {
-      align-self: start;
       width: 100%;
       height: 520px;
-      margin-top: 80px;
       overflow: hidden;
     }
     .hero-image-wrap img {
@@ -750,7 +753,13 @@
           <div class="hero-rating-text"><strong>Industrial steel fabrication since 1997</strong> &middot; 1,000+ completed projects &middot; 12+ countries</div>
         </div>
       </div>
-      <div class="conversion-block">
+    </div>
+    <div class="hero-image-wrap">
+      <img src="uploads/worker-polishing-metal-with-special-equipment-dark-room.jpg" alt="Metal fabrication - grinding sparks" />
+    </div>
+  </div>
+  <div class="conversion-block-wrap">
+    <div class="conversion-block">
         <form class="cb-form" onsubmit="heroFormSubmit(event)">
           <div class="cb-form-label">Get Free Project Assessment</div>
           <div class="cb-form-grid">
@@ -781,10 +790,6 @@
         </div>
       </div>
     </div>
-    <div class="hero-image-wrap">
-      <img src="uploads/worker-polishing-metal-with-special-equipment-dark-room.jpg" alt="Metal fabrication - grinding sparks" />
-    </div>
-  </div>
 </section>
 
 <!-- SOCIAL PROOF STRIP -->
