@@ -149,10 +149,10 @@
     }
     .hero-inner {
       display: grid;
-      grid-template-columns: minmax(460px, 560px) minmax(480px, 620px);
+      grid-template-columns: minmax(460px, 1fr) minmax(480px, 600px);
       column-gap: clamp(60px, 7vw, 100px);
       align-items: center;
-      padding: 60px 48px 60px;
+      padding: 80px 48px 80px;
       max-width: 1280px;
       margin: 0 auto;
     }
@@ -196,15 +196,11 @@
       content: '✓'; position: absolute; left: 0;
       color: var(--gold); font-weight: 800;
     }
-    /* ── CONVERSION BLOCK (form + stats, centered on full viewport) ── */
-    .conversion-block-wrap {
-      width: 100%;
-      padding: 0 48px 80px;
-      display: flex;
-      justify-content: center;
-    }
+    /* ── CONVERSION BLOCK (form + stats, hero right column) ── */
     .conversion-block {
-      width: min(640px, 100%);
+      width: 100%;
+      max-width: 560px;
+      justify-self: center;
       display: block;
     }
     .cb-form {
@@ -301,18 +297,6 @@
       height: 36px;
       background: rgba(0,0,0,0.12);
       flex-shrink: 0;
-    }
-    .hero-image-wrap {
-      width: 100%;
-      height: 460px;
-      overflow: hidden;
-    }
-    .hero-image-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      display: block;
     }
     .hero-img-placeholder {
       position: absolute; inset: 0;
@@ -754,42 +738,37 @@
         </div>
       </div>
     </div>
-    <div class="hero-image-wrap">
-      <img src="uploads/worker-polishing-metal-with-special-equipment-dark-room.jpg" alt="Metal fabrication - grinding sparks" />
-    </div>
-  </div>
-  <div class="conversion-block-wrap">
     <div class="conversion-block">
-        <form class="cb-form" onsubmit="heroFormSubmit(event)">
-          <div class="cb-form-label">Get Free Project Assessment</div>
-          <div class="cb-form-grid">
-            <input class="cb-input" id="hf-name" type="text" placeholder="Your name" />
-            <input class="cb-input" id="hf-company" type="text" placeholder="Company" />
-            <input class="cb-input" id="hf-email" type="email" placeholder="Work email" />
-            <input class="cb-input" id="hf-phone" type="tel" placeholder="Phone number" />
-          </div>
-          <input class="cb-input cb-input-full" id="hf-location" type="text" placeholder="Project location (state / city)" />
-          <button type="submit" class="cb-submit">Get Free Assessment &rarr;</button>
-          <p class="cb-disclaimer">Receive feasibility, timeline &amp; budget range within 1 business day. No commitment.</p>
-        </form>
-        <div class="cb-stats">
-          <div class="cb-stat">
-            <div class="cb-stat-num">27<span>+</span></div>
-            <div class="cb-stat-label">Years</div>
-          </div>
-          <div class="cb-stat-divider"></div>
-          <div class="cb-stat">
-            <div class="cb-stat-num">1,000<span>+</span></div>
-            <div class="cb-stat-label">Projects</div>
-          </div>
-          <div class="cb-stat-divider"></div>
-          <div class="cb-stat">
-            <div class="cb-stat-num">12<span>+</span></div>
-            <div class="cb-stat-label">Countries</div>
-          </div>
+      <form class="cb-form" onsubmit="heroFormSubmit(event)">
+        <div class="cb-form-label">Get Free Project Assessment</div>
+        <div class="cb-form-grid">
+          <input class="cb-input" id="hf-name" type="text" placeholder="Your name" />
+          <input class="cb-input" id="hf-company" type="text" placeholder="Company" />
+          <input class="cb-input" id="hf-email" type="email" placeholder="Work email" />
+          <input class="cb-input" id="hf-phone" type="tel" placeholder="Phone number" />
+        </div>
+        <input class="cb-input cb-input-full" id="hf-location" type="text" placeholder="Project location (state / city)" />
+        <button type="submit" class="cb-submit">Get Free Assessment &rarr;</button>
+        <p class="cb-disclaimer">Receive feasibility, timeline &amp; budget range within 1 business day. No commitment.</p>
+      </form>
+      <div class="cb-stats">
+        <div class="cb-stat">
+          <div class="cb-stat-num">27<span>+</span></div>
+          <div class="cb-stat-label">Years</div>
+        </div>
+        <div class="cb-stat-divider"></div>
+        <div class="cb-stat">
+          <div class="cb-stat-num">1,000<span>+</span></div>
+          <div class="cb-stat-label">Projects</div>
+        </div>
+        <div class="cb-stat-divider"></div>
+        <div class="cb-stat">
+          <div class="cb-stat-num">12<span>+</span></div>
+          <div class="cb-stat-label">Countries</div>
         </div>
       </div>
     </div>
+  </div>
 </section>
 
 <!-- SOCIAL PROOF STRIP -->
